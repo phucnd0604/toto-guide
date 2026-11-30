@@ -206,7 +206,7 @@ PHRASES += [
     "knight's shield",
     "spiky shield",
     "built to carry",
-    # T6 — tên trang bị / địa danh của ba chương Tabantha còn lại (giữ nguyên tiếng Anh như trong game).
+    # T6 — tên trang bị / địa danh / nhiệm vụ / quái của ba chương Tabantha còn lại (giữ nguyên tiếng Anh như trong game).
     "mask of awakening",
     "breach of demise",
     "tunic of time",
@@ -222,6 +222,7 @@ PHRASES += [
     "big battery",
     "bomb flower",
     "flame gleeok",
+    "falcon bow",
 ]
 
 # Từ tiếng Anh thông dụng: nếu còn trong câu tiếng Việt => chưa dịch.
