@@ -97,6 +97,27 @@
   nên agent bỏ `translation`, `verification-before-completion`, `requesting-code-review`,
   `finishing-a-development-branch` → template nay có **bảng skill theo bước** và "Định nghĩa xong" gắn với
   từng skill; `AGENTS.md` thêm một dòng cho khớp.
+- T6 giữ đúng khuôn T1–T5 cho ba chương còn lại của nhóm Tabantha: Cao Nguyên Thundra & Cầu Tabantha
+  (11 mục / 107 ảnh), Vực Sâu Lindor’s Brow (3 mục lớn + 22 `h3` + 19 `h4` / 103 ảnh), Sườn Hyrule &
+  Biên Giới Tabantha (19 mục + 60 `h3` / 163 ảnh) — 373 ảnh / 17,4 MB, bảy cổng PASS, CI xanh
+  (PR #42, merge rebase `940697a`), deploy HTTP 200. Bốn điều gặp thật:
+  (1) chương Sườn Hyrule có **ảnh trước `<h2>` đầu** (icon Tunic of Awakening trong khối tóm tắt của
+  nguồn) → trang phải đặt đúng icon đó trong bảng tóm tắt, nếu không số mục còn 19 trong khi nguồn 20 và
+  cổng 3/4 báo lệch; ảnh này cũng lặp trong nguồn nên chỉ dùng ở vị trí đầu;
+  (2) icon lặp rất nhiều trong nguồn (`zw-korok.png` ×14, `feathered-spear`/`bubbul-gem`/
+  `zw-bubbulfrog` ×2) mà cổng ảnh **cấm dùng trùng** → giữ icon ở lần xuất hiện đầu, các chỗ sau bỏ icon
+  chứ không thay bằng ảnh khác; thứ tự ảnh trong mục vẫn phải khớp nguồn nên icon đặt **đầu đoạn** của
+  mục nó đứng trước, kể cả khi nguồn để icon ở cuối mục trước;
+  (3) chương Vực Sâu là chương nhiều phần: câu dẫn mục lục dùng dạng "hai mục đi đường … **không có** mục
+  tổng kết" (Mẹo/Đồ thu thập nằm ở `h3` trong từng phần, nên không tính là mục tổng kết của trang);
+  (4) `check-vietnamese` cần thêm 17 cụm vào `PHRASES` cho tên trang bị/nhiệm vụ của ba chương
+  (`tunic of time`, `mask of awakening`, `open the door`, `falcon bow`…) — viết lại câu cũng sinh cụm
+  mới, nên chạy `--content` sau mỗi lượt sửa chữ thay vì đợi tới cuối.
+- T6 để lại bài học công cụ: `read` một file body 73 KB **bị cắt đuôi mà không báo** rồi `write` đè đã
+  làm mất nửa chương; khi phải sửa cả một file lớn thì đọc/ghi bằng script (hoặc sửa theo đoạn bằng
+  `edit`) và kiểm lại kích thước file sau khi ghi. Rà soát chéo trước PR bắt thêm 3 lỗi Important về
+  thuật ngữ (`Chuối Mighty`, `Hover Stone` lệch glossary, "Áo Thức Tỉnh" ↔ "Armor of Awakening",
+  "Mũ Zonaite" ↔ "Zonaite Helm") — đều đã sửa trước khi mở PR.
 
 ## Việc đã làm ngoài nội dung vùng (bộ 9 vùng fextralife)
 
