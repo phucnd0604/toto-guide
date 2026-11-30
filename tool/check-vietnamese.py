@@ -206,6 +206,22 @@ PHRASES += [
     "knight's shield",
     "spiky shield",
     "built to carry",
+    # T6 — tên trang bị / địa danh của ba chương Tabantha còn lại (giữ nguyên tiếng Anh như trong game).
+    "mask of awakening",
+    "breach of demise",
+    "tunic of time",
+    "dark trousers",
+    "tunic of awakening",
+    "armor of awakening",
+    "misko's treasure of awakening i",
+    "misko's treasure of awakening ii",
+    "open the door",
+    "cave mushrooms that glow",
+    "the hornist's dramatic escape",
+    "serenade to mija",
+    "big battery",
+    "bomb flower",
+    "flame gleeok",
 ]
 
 # Từ tiếng Anh thông dụng: nếu còn trong câu tiếng Việt => chưa dịch.
