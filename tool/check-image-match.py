@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Cổng cứng: ảnh phải đúng trang, đúng folder, đúng thứ tự và đúng mục H2 so với nguồn.
+"""Cổng cứng: ảnh phải đúng trang, đúng folder, đúng thứ tự, đúng mục H2 và nằm cạnh bước của nó.
 
-Bốn điều kiện, vi phạm một điều là FAIL:
+Sáu điều kiện, vi phạm một điều là FAIL:
   1. Mỗi ảnh dùng trong pages/<loại>/<slug>.html phải nằm trong images/<loại>/<slug>/ của chính trang đó.
   2. Mọi file trong folder ảnh của trang đều được dùng; không thiếu file, không dùng trùng.
   3. Dãy ảnh trong trang là dãy con đúng thứ tự xuất hiện ở nguồn.
   4. Ảnh nằm dưới đúng mục H2 như nguồn. Đối chiếu theo THỨ TỰ mục chứ không theo chữ,
      vì heading đã dịch sang tiếng Việt.
+  5. Ảnh không bọc trong <details> (gallery gập): ảnh là nội dung đọc, phải nằm ngay sau bước
+     nó minh họa, không phải thứ phải bấm mở rồi tự map sang đoạn văn.
+  6. Mục mà NGUỒN xen ảnh giữa các bước (≥2 đoạn văn có ảnh) thì trang cũng phải xen: không được
+     dồn toàn bộ ảnh xuống sau đoạn văn cuối.
 
 Nguồn đối chiếu lấy từ cache cục bộ (gitignore):
   .tmp-src/<loại>/<slug>.json   {"sections": [{"heading": "...", "images": ["a.webp"]}]}
@@ -155,6 +159,42 @@ def page_sections(entry):
     return shared.page_split(read_text(path))
 
 
+H2_SECTION = re.compile(r"(?=<h2\b)", re.I)
+P_START = re.compile(r"<p\b", re.I)
+
+
+def h2_sections(text):
+    """[(heading, văn bản mục)] theo thứ tự, đã bỏ mục site-chrome như shared.split_sections()."""
+    out = []
+    for chunk in H2_SECTION.split(text):
+        match = re.match(r"<h2\b[^>]*>(.*?)</h2>", chunk, re.I | re.S)
+        if not match:
+            continue
+        heading = shared.norm_text(match.group(1))
+        if shared.is_chrome_heading(heading):
+            continue
+        out.append((heading, chunk))
+    return out
+
+
+def source_groups_with_image(section):
+    """Số đoạn văn của NGUỒN mà ngay sau nó có ảnh (trước đoạn kế tiếp)."""
+    count = 0
+    for part in re.split(r"(?=<p\b)", section, flags=re.I)[1:]:
+        if "/uploads/" in part:
+            count += 1
+    return count
+
+
+def images_all_after_text(section):
+    """True khi mọi <figure> đứng sau mọi <p> — tức ảnh bị dồn xuống cuối mục."""
+    paragraphs = [m.start() for m in P_START.finditer(section)]
+    figures = [m.start() for m in re.finditer(r"<figure\b", section, re.I)]
+    if len(paragraphs) < 2 or len(figures) < 2:
+        return False
+    return min(figures) > max(paragraphs)
+
+
 SOURCE_OVERRIDE = None  # --from FILE: coi file cục bộ là nguồn của slug đang kiểm
 
 
@@ -178,6 +218,13 @@ def check(entry, refresh, refresh_missing=False):
     if sections is None:
         return ["%s/%s: chưa sinh trang" % (kind, slug)]
     fails = []
+    body_path = os.path.join(ROOT, "content", kind, slug + ".body.html")
+    body_text = read_text(body_path) if os.path.isfile(body_path) else ""
+    if re.search(r"<details\b", body_text, re.I):
+        fails.append(
+            "%s/%s: ảnh còn bọc trong <details> — ảnh phải nằm ngay sau bước nó minh họa, "
+            "không phải gallery gập" % (kind, slug)
+        )
     folder = os.path.join(ROOT, "images", kind, slug)
     files = sorted(f.lower() for f in os.listdir(folder)) if os.path.isdir(folder) else []
     prefix = "images/%s/%s/" % (kind, slug)
@@ -222,6 +269,20 @@ def check(entry, refresh, refresh_missing=False):
                     "%s: số mục H2 lệch nguồn (%d mục trong trang, %d mục nguồn)"
                     % (kind + "/" + slug, len(sections), len(source_sections))
                 )
+            # Điều kiện 6: nguồn xen ảnh giữa các bước thì trang cũng phải xen.
+            if str(source.get("path", "")).endswith(".html"):
+                source_texts = h2_sections(shared.article_html(read_text(source["path"])))
+                body_texts = h2_sections(body_text)
+                if len(source_texts) == len(body_texts) == len(source_sections):
+                    for (source_heading, source_text), (heading, section_text) in zip(
+                        source_texts, body_texts
+                    ):
+                        groups = source_groups_with_image(source_text)
+                        if groups >= 2 and images_all_after_text(section_text):
+                            fails.append(
+                                "%s: ảnh dồn xuống cuối mục — nguồn xen ảnh giữa %d bước, "
+                                "phải đặt ảnh ngay sau bước nó minh họa" % (heading[:40], groups)
+                            )
             positions = {}
             counter = 0
             for section_index, (heading, images) in enumerate(source_sections):

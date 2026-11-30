@@ -14,13 +14,18 @@ Quy ước:
 | `python tool/build-pages.py --check` | 0 file lệch: file trong `pages/` đúng là bản sinh từ `content/` |
 | `python tool/check-links.py` | 0 link nội bộ chết, 0 ảnh thiếu, 0 link ra domain ngoài (trừ Google Fonts) |
 | `python tool/verify-pages.py` | mỗi trang đúng 1 `h1`, có meta description, layout 2 cột, số mục khớp nguồn (đếm cả vùng trước `<h2>` đầu, như cổng ảnh), heading không còn tiếng Anh, không `xN` |
-| `python tool/check-image-match.py` | `FAIL=0`: ảnh đúng trang, đúng folder, đúng thứ tự, đúng mục so với nguồn |
+| `python tool/check-image-match.py` | `FAIL=0`: ảnh đúng trang, đúng folder, đúng thứ tự, đúng mục so với nguồn, và **nằm ngay sau bước nó minh họa** |
 | `python tool/check-vietnamese.py` | `HARD=0` toàn site (`pages/**/*.html` + `index.html`) |
 | `python tool/check-mobile.py` | không trang nào tràn ngang ở 375px và 768px (render thật bằng Chrome headless) |
 | `python tool/check-coverage.py` | mục nào của nguồn ≥20 từ cũng còn ≥30% số từ trong bản dịch |
 
 Cổng ảnh đọc cache nguồn ở `.tmp-src/<loại>/<slug>.html` hoặc `.json`; thêm `--refresh` để tải lại
 từ URL trong metadata. Khi nguồn bị chặn (429), báo rõ "chưa chạy được" — không coi là pass.
+
+**Ảnh phải đứng cạnh bước của nó.** Nguồn đặt ảnh ngay sau đoạn văn của từng bước; trang cũng vậy:
+mỗi `<figure>` nằm ngay sau đoạn văn mà nó minh họa, không gom vào gallery `<details>` cuối mục.
+Cổng ảnh bắt hai lỗi này — `<details>` trong `content/<loại>/<slug>.body.html`, và mục mà nguồn xen
+ảnh giữa các bước nhưng trang lại dồn hết ảnh xuống sau đoạn cuối.
 
 Ba đường tải nguồn, thử lần lượt và **đường nào cũng phải qua `looks_like_chapter()`** (có `<h2>` và có
 "/uploads/") trước khi ghi cache: trang chương → **WP REST API** `/wp-json/wp/v2/pages?slug=…&_fields=content`
@@ -165,7 +170,7 @@ content/
   hub.json                       metadata + lời dẫn hub + hai trang chỉ mục
   hub.body.html                  phần chữ giới thiệu trên hub
   <loại>/<slug>.json             metadata một trang
-  <loại>/<slug>.body.html        thân bài đã dịch (các <h2>, <p>, <details open>, <figure>)
+  <loại>/<slug>.body.html        thân bài đã dịch (các <h2>, <p>, <figure>; ảnh ngay sau bước của nó)
   loại = walkthrough | quests | temples | reference
 ```
 
