@@ -1,0 +1,23 @@
+{
+  "title": "Sườn Hyrule & Biên Giới Tabantha: Bốn Đền Thờ Nhỏ, Bốn Hang và Quần Đảo Trời Tabantha",
+  "desc": "Đi trọn Sườn Hyrule và Biên Giới Tabantha: 4 Đền Thờ Nhỏ, 4 hang, Quần Đảo Trời Tabantha, 6 miniboss, 27 rương và 19 hạt Korok, kèm ảnh từng bước.",
+  "region": "Tabantha & Hyrule Ridge",
+  "order": 14,
+  "source": "https://zeldacentral.com/games/tears-of-the-kingdom/walkthrough/hyrule-ridge-and-tabantha-frontier/",
+  "meta": {
+    "quests": [
+      "Potential Princess Sightings!",
+      "Cave Mushrooms That Glow",
+      "Open the Door",
+      "Hornist's Dramatic Escape",
+      "Misko's Treasure of Awakening I",
+      "Misko's Treasure of Awakening II",
+      "The Gisa Crater Crystal",
+      "The Tabantha Sky Crystal"
+    ],
+    "shrines": 4,
+    "caves": 4,
+    "koroks": 19,
+    "chests": 27
+  }
+}
