@@ -16,6 +16,7 @@ Bộ 9 vùng fextralife bên dưới **vẫn là site đang chạy** cho tới v
 | T3 | Hyrule Field & Hyrule Castle (2/3): Vực Sâu Trung Tâm Hyrule, Phần Còn Lại Của Lâu Đài Hyrule | ✅ xong 2026-11-28 (đã duyệt; commit `9c8e701` + `2f90602` trên `master`, deploy HTTP 200) |
 | T4 | Hyrule Field & Hyrule Castle (3/3): Nam Đồng Bằng Hyrule, Vực Sâu Nam Đồng Bằng Hyrule | ✅ xong 2026-11-28 (duyệt qua PR #35, merge `040590a`; 9 + 2 Đền Thờ Nhỏ, 60 + 22 rương, 268 + 77 ảnh, bảy cổng PASS, CI xanh) |
 | T5 | Tabantha & Sườn Hyrule (1/2): Biên Giới Tabantha, Đền Thờ Bị Lãng Quên, Hẻm Núi Tanagar & Sườn Hyrule | ✅ xong 2026-11-28 (duyệt qua PR #37; 3 chương, 7 Đền Thờ Nhỏ, 4 hang, 25 hạt Korok, 42 rương, 274 ảnh / 13,1 MB, bảy cổng PASS, CI xanh) |
+| T30 | Trình bày: ảnh nằm ngay dưới bước nó minh họa (sửa 5 chương T1–T3, gỡ gallery ở cả 11 chương) | ✅ xong 2026-11-30 (duyệt qua PR #40, merge rebase `073df4e`; bỏ 343 `<details>` + 2.808 `(ảnh k/N)`, 771 ảnh của 5 chương gắn lại ngay sau bước, 1.404 figure không đổi số/thứ tự, cổng ảnh thêm 2 điều kiện, bảy cổng PASS, deploy HTTP 200) |
 
 - Hub mới: `pages/progress-route.html` — đúng 4 khối, 12 nhóm vùng đúng thứ tự; nhóm 1 (Đảo Trời Lớn) có 1 chương, nhóm 2 (Cánh Đồng Hyrule & Lâu Đài Hyrule) **đủ 7 chương (2–8)** sau T4, nhóm 3 (Tabantha & Sườn Hyrule) có **3/6 chương (9–11)** sau T5, 9 nhóm còn lại đang trống.
 - Trang chỉ mục sinh tự động: `pages/quests.html`, `pages/temples.html`.
@@ -24,9 +25,10 @@ Bộ 9 vùng fextralife bên dưới **vẫn là site đang chạy** cho tới v
   file này một lần là đủ, không cần đọc lại toàn bộ lịch sử.
 
 - Bảy cổng (thêm 2 cổng sau retro T1): `build-pages.py --check` → `check-links.py` → `verify-pages.py` → `check-image-match.py` → `check-vietnamese.py` → `check-mobile.py` → `check-coverage.py`; hợp đồng từng cổng ở `tool/README.md`. CI `.github/workflows/gates.yml` chạy lại cả bảy sau mỗi push và mỗi PR.
-- Khuôn chương đã chốt (T1–T4): bảng tóm tắt → Mục lục → Tuyến đường nhanh → các mục đi đường đúng thứ
-  tự nguồn → Mẹo hoàn thành → Đồ thu thập; một gallery `<details open>` mỗi mục, caption = alt dịch +
-  `(ảnh k/N)`, icon trong bảng dùng `.inline-icon`. Chương nhiều phần dùng mục lục hai cấp; chương chỉ
+- Khuôn chương đã chốt (T1–T4, sửa ở T30): bảng tóm tắt → Mục lục → Tuyến đường nhanh → các mục đi
+  đường đúng thứ tự nguồn → Mẹo hoàn thành → Đồ thu thập; **mỗi bước là một đoạn văn, ảnh của bước đó
+  (một `<figure>` có `<figcaption>` tiếng Việt) nằm ngay sau đoạn văn ấy** — không gallery `<details>`,
+  không đánh số `(ảnh k/N)`; cổng `check-image-match.py` chặn cả hai kiểu sai này, icon trong bảng dùng `.inline-icon`. Chương nhiều phần dùng mục lục hai cấp; chương chỉ
   có `<h3>` bên trong các mục lớn (Tanagar) vẫn dùng **mục lục một cấp theo `<h2>`**, `<h3>` giữ đúng
   thứ tự trong bài và không cần `id` tay. Khối quảng bá của nguồn ("Track them") không phải mục —
   xem `IGNORED_SOURCE_HEADINGS` và `tool/README.md`.
