@@ -1,6 +1,6 @@
 {
-  "title": "Núi Hebra: Đền Thờ Gió, Colgera và 34 Hạt Korok",
-  "desc": "Đi trọn Núi Hebra: Đền Thờ Gió và trận Colgera, 9 Đền Thờ Nhỏ, 13 hang, 41 rương, 34 hạt Korok cùng Hành Lang Hoàng Gia Bí Mật.",
+  "title": "Núi Hebra: Đền Thờ Gió, Colgera và Hành Lang Hoàng Gia Bí Mật",
+  "desc": "Đi trọn Núi Hebra: Đền Thờ Gió và trận Colgera, 9 Đền Thờ Nhỏ, 13 hang, cùng Hành Lang Hoàng Gia Bí Mật và tuyến Biron Snowshelf, kèm ảnh từng bước.",
   "region": "Hebra",
   "order": 16,
   "source": "https://zeldacentral.com/games/tears-of-the-kingdom/walkthrough/hebra-mountains/",
@@ -21,6 +21,6 @@
     "shrines": 9,
     "caves": 13,
     "koroks": 34,
-    "chests": 41
+    "chests": 68
   }
 }
