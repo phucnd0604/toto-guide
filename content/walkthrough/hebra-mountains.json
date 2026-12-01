@@ -1,0 +1,26 @@
+{
+  "title": "Núi Hebra: Đền Thờ Gió, Colgera và 34 Hạt Korok",
+  "desc": "Đi trọn Núi Hebra: Đền Thờ Gió và trận Colgera, 9 Đền Thờ Nhỏ, 13 hang, 41 rương, 34 hạt Korok cùng Hành Lang Hoàng Gia Bí Mật.",
+  "region": "Hebra",
+  "order": 16,
+  "source": "https://zeldacentral.com/games/tears-of-the-kingdom/walkthrough/hebra-mountains/",
+  "meta": {
+    "quests": [
+      "Tulin of Rito Village",
+      "Crossing the Cold Pool",
+      "Legacy of the Rito",
+      "Fish for Fletching",
+      "The White Bird's Guidance",
+      "Treasure of the Secret Springs",
+      "Kaneli's Flight Training",
+      "A Mystery in the Depths",
+      "Who Finds the Haven?",
+      "The Duchess Who Disappeared",
+      "Who Goes There?"
+    ],
+    "shrines": 9,
+    "caves": 13,
+    "koroks": 34,
+    "chests": 41
+  }
+}
