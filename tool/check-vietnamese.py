@@ -267,6 +267,16 @@ PHRASES += [
     "flux construct i",
     "blue hinox",
     "colgera",
+    "cap of time",
+    "tunic of the wind",
+    "hunter's shield",
+    "the beast and the princess",
+    "a picture for new serenne stable",
+    "a picture for tabantha bridge stable",
+    "a picture for snowfield stable",
+    "the north lomei prophecy",
+    "marauders of hebra",
+    "the birth of the demon king",
 ]
 
 # Từ tiếng Anh thông dụng: nếu còn trong câu tiếng Việt => chưa dịch.
