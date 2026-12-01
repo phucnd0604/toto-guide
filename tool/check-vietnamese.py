@@ -223,6 +223,16 @@ PHRASES += [
     "bomb flower",
     "flame gleeok",
     "falcon bow",
+    # T7 — tên nhiệm vụ / cửa hàng của chương Làng Rito (giữ nguyên tiếng Anh như trong game).
+    "genli's home cooking",
+    "molli the fletcher's quest",
+    "the slippery falcon",
+    "the blocked cave",
+    "find harth at the lodge",
+    "legacy of the rito",
+    "fish for fletching",
+    "treasure of the secret springs",
+    "glowing cave fish",
 ]
 
 # Từ tiếng Anh thông dụng: nếu còn trong câu tiếng Việt => chưa dịch.
