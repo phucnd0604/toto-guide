@@ -233,6 +233,8 @@ PHRASES += [
     "fish for fletching",
     "treasure of the secret springs",
     "glowing cave fish",
+    "trousers of the hero",
+    "cap of the wild",
 ]
 
 # Từ tiếng Anh thông dụng: nếu còn trong câu tiếng Việt => chưa dịch.
