@@ -119,6 +119,32 @@
   thuật ngữ (`Chuối Mighty`, `Hover Stone` lệch glossary, "Áo Thức Tỉnh" ↔ "Armor of Awakening",
   "Mũ Zonaite" ↔ "Zonaite Helm") — đều đã sửa trước khi mở PR.
 
+- T7 giữ đúng khuôn T1–T6 cho ba chương Hebra (1/2): Làng Rito (15 mục / 105 ảnh), Núi Hebra
+  (3 mục lớn + 23 `h3` + 97 `h4` / 194 ảnh), Mỏ Hẻm Núi Corvash (16 mục / 52 ảnh) — 351 ảnh / 13,8 MB,
+  bảy cổng PASS, CI xanh (PR #44, merge rebase `c45cdea` → `2ae1cba`), deploy HTTP 200 cho 3 trang + ảnh mẫu.
+  Bốn điều gặp thật:
+  (1) **ranh giới Đền Gió là quyết định của chủ dự án, không phải của agent.** Thân vé ghi "chương giữ
+  đoạn đi đường và trận boss", nhưng trang Đền Gió (T25, #28) lại lấy nguồn riêng từ `/temples/wind-temple/`
+  nên hai cách cắt đều hợp lý. Đã hỏi bằng `grilling` + `domain-modeling` trước khi viết chữ nào; chủ dự án
+  chốt **phương án A — chương giữ TRỌN mục Wind Temple như nguồn**, và quyết định đó được ghi vào bản đồ
+  chứ không chỉ nằm trong phiên;
+  (2) chương Núi Hebra **không có bảng facts trước `<h2>` đầu** nên số mục trang = số `<h2>` = 3, không
+  sinh vùng "(trước mục đầu)"; ngược lại icon Frostbite Headdress của bảng tóm tắt Phần 1 nằm trong mục
+  nguồn đầu tiên nên phải đặt trong bảng của chính Phần 1, không phải bảng đầu trang;
+  (3) nguồn **chỉ nêu tổng số của Phần 2** (32 câu đố / 34 hạt Korok, 41 rương) — đặt số đó vào tiêu đề
+  là biến số của một nửa thành số của cả chương. Cách xử lý: bỏ khỏi tiêu đề, ghi rõ phạm vi ngay trên
+  nhãn dòng bảng ("… (phần này)"), và cộng thêm số rương Phần 1 **đếm theo mô tả nguồn** (27, tiền lệ T4)
+  thành `meta.chests` = 68. Rà soát chéo bắt đúng lỗi này trước khi merge;
+  (4) `check-vietnamese` cần thêm cụm `PHRASES` cho tên nhiệm vụ/địa danh/trang bị/quái của vùng Hebra
+  (`selmie's spot`, `frost gleeok`, `vah medoh divine helm`…) và một âm tiết `VI_ASCII` (`lan`). Sau rà
+  soát còn **xoá 7 cụm chết/trùng** vì mỗi cụm là một miễn trừ vĩnh viễn của cổng — danh sách `PHRASES`
+  là hồ sơ chính sách của cổng, không phải chỗ nhét cho hết lỗi.
+- T7 để lại hai bài học công cụ: (a) `run_code` mặc định hết hạn sau 120 s, `fetch-images.py` cho chương
+  194 ảnh vượt hạn đó và bị cắt giữa đường — phải nâng `timeoutMs` rồi chạy lại (script bỏ qua file đã tải);
+  (b) sau khi sinh lại trang, `git status` báo **4 trang Tabantha "M"** nhưng `git diff` rỗng — đó là CRLF
+  của `core.autocrlf`, chỉ trang Sườn Hyrule thật sự đổi (thêm liên kết "Sau → Làng Rito" vì chương order 15
+  giờ đã tồn tại). Đừng commit mù theo `git status`; xem `git diff --stat` trước.
+
 ## Việc đã làm ngoài nội dung vùng (bộ 9 vùng fextralife)
 
 ### Việc đã làm ngoài nội dung vùng
