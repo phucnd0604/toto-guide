@@ -235,6 +235,45 @@ PHRASES += [
     "glowing cave fish",
     "trousers of the hero",
     "cap of the wild",
+    # T7 — tên nhiệm vụ / địa danh / trang bị của chương Núi Hebra.
+    "crossing the cold pool",
+    "the captured tent",
+    "who finds the haven",
+    "the duchess who disappeared",
+    "the north hebra mountains crystal",
+    "the northwest hebra cave crystal",
+    "the white bird's guidance",
+    "kaneli's flight training",
+    "selmie's spot",
+    "hebra north crest",
+    "hebra east summit",
+    "hebra west summit",
+    "big hearty truffle",
+    "long stick",
+    "wooden stick",
+    "old wooden shield",
+    "scourge of hebra sky",
+    "scourge of the wind temple",
+    "open the 5 locks on wind temple",
+    "vah medoh divine helm",
+    "soldier's greaves",
+    "soldier's helm",
+    "royal hidden passage",
+    "biron snowshelf",
+    "icefall foothills",
+    "sturnida springs",
+    "pikida stonegrove",
+    "frost talus",
+    "frost gleeok",
+    "king gleeok",
+    "blue-maned lynel",
+    "white-maned lynel",
+    "boko bow",
+    "spiked boko bow",
+    "flux construct i",
+    "battle talus",
+    "blue hinox",
+    "colgera",
 ]
 
 # Từ tiếng Anh thông dụng: nếu còn trong câu tiếng Việt => chưa dịch.
@@ -290,7 +329,7 @@ route seeds shroom carrot flower horn eye storm mystery courage peace find bring
 
 # Âm tiết tiếng Việt không dấu (mang, theo, trong, hang…) — hay bị nhầm là tiếng Anh khi quét WARN.
 VI_ASCII = set("""
-an than theo trong hang sau khi qua mang cho khu bay xong quanh canh vua ra ngay con sang hai nhanh xoay anh men kim trao tay ta xe chi thanh cao leo hoa bom mua in
+an than theo trong hang sau khi qua mang cho khu bay xong quanh canh vua ra ngay con sang hai nhanh xoay anh men kim trao tay ta xe chi thanh cao leo hoa bom mua in lan
 va de co do la ma na no so to tu vi vo xu yeu vao len xuong truoc tren duoi ngoai giua cung voi deu rat kha hon nhat moi nhung hoac nen boi tai den o
 mo mot vai bon nam sau bay chin muoi tram nghin nguoi cai chiec con chau em chi chu bac ong ba me bo anh chi em minh ban
 lam viec di dung can phai nen duoc bi se da dang cho lay dat nang tha nhat gap thay nghe nhin noi goi hoi tra loi
