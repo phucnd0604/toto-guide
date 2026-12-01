@@ -1,0 +1,23 @@
+{
+  "title": "Lãnh Nguyên Tabantha: sáu Đền Thờ Nhỏ và Mê Cung Bắc Lomei",
+  "desc": "Đi trọn Lãnh Nguyên Tabantha: 6 Đền Thờ Nhỏ, 4 hang, 33 hạt Korok và 37 rương, gồm Mê Cung Bắc Lomei trên mặt đất, trên trời và dưới Vực Sâu.",
+  "region": "Hebra",
+  "order": 19,
+  "source": "https://zeldacentral.com/games/tears-of-the-kingdom/walkthrough/tabantha-tundra/",
+  "meta": {
+    "quests": [
+      "A Picture for Tabantha Bridge Stable",
+      "White Goats Gone Missing",
+      "Zelda’s Golden Horse",
+      "A Picture for Snowfield Stable",
+      "The Captured Tent",
+      "Who Finds the Haven?",
+      "Supply-Eyeing Fliers",
+      "The North Lomei Prophecy"
+    ],
+    "shrines": 6,
+    "caves": 4,
+    "koroks": 33,
+    "chests": 37
+  }
+}
