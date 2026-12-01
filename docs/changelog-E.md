@@ -145,6 +145,26 @@
   của `core.autocrlf`, chỉ trang Sườn Hyrule thật sự đổi (thêm liên kết "Sau → Làng Rito" vì chương order 15
   giờ đã tồn tại). Đừng commit mù theo `git status`; xem `git diff --stat` trước.
 
+- T8 giữ đúng khuôn T1–T7 cho ba chương Hebra (2/2): Vực Sâu Đèo Rospro (11 mục / 64 ảnh),
+  Lãnh Nguyên Tabantha (22 mục = 21 `<h2>` + icon trước `<h2>` đầu / 131 ảnh) và Vực Sâu Rừng Đá Pikida
+  (12 mục / 62 ảnh) — 257 ảnh / 12,5 MB, bảy cổng PASS, CI xanh (PR #46, merge rebase `f2dcd54`),
+  deploy HTTP 200 cho 3 trang + ảnh mẫu. **Nhóm Hebra đủ 6/6 chương (15–20)**. Bốn điều gặp thật:
+  (1) nguồn Hebra **tự mâu thuẫn về tên**: tiêu đề trang viết "Raspro Pass Depths" nhưng chính bảng facts
+  ghi chú *in game là "Rospro Pass"* và 4 chỗ trong bài dùng Rospro → chốt **Rospro** theo glossary
+  (`docs/translation-standard.md` có "Tháp Quan Sát Rospro Pass") và 3 trang đã merge; sửa luôn nhãn
+  "Trước / sau" của trang Corvash để hai chương không gọi một chương bằng hai tên;
+  (2) Tabantha là chương **có ảnh trước `<h2>` đầu** (icon Frostbite Trousers nằm trong bảng facts) →
+  bảng tóm tắt của trang phải mang đúng icon đó, nếu không số mục tụt 22 → 21 và cổng 3/4 FAIL;
+  (3) ảnh lặp trong nguồn (`korok-seed` ×9, `zw-blue-white-frox` ×4, `bubbul-gem` ×3…) chỉ dùng ở lần
+  xuất hiện đầu → vài mục ít ảnh hơn nguồn nhưng cổng ảnh so theo mục nên vẫn đạt;
+  (4) **ba agent viết độc lập tự chế thuật ngữ** ("Forge Construct", "Đầu Phun Lửa", "Ice Fruit") dù site đã
+  có dạng đa số — rà soát chéo bắt 2 lỗi Important. Luật rút ra: trước khi chốt thuật ngữ, **đếm toàn site**
+  (`Quả Lửa` 26 vs `Trái Lửa` 1; `Bộ Phun Lửa` 30 vs 0) rồi theo dạng đa số, đừng chỉ so với nguồn.
+- T8 để lại một bài học cổng: `check-image-match` toàn site báo FAIL ở 6 trang **cũ** chỉ vì máy thiếu
+  cache `.tmp-src` ("chưa có cache nguồn"), không phải lỗi ảnh. Cách xử lý đúng: chạy
+  `python tool/check-image-match.py --refresh <slug>` cho từng trang thiếu rồi chạy lại toàn bộ — khi đó
+  cổng 4 và cổng 7 mới thật sự kiểm 20 trang (`chưa có cache=0`).
+
 ## Việc đã làm ngoài nội dung vùng (bộ 9 vùng fextralife)
 
 ### Việc đã làm ngoài nội dung vùng

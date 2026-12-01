@@ -19,8 +19,9 @@ Bộ 9 vùng fextralife bên dưới **vẫn là site đang chạy** cho tới v
 | T30 | Trình bày: ảnh nằm ngay dưới bước nó minh họa (sửa 5 chương T1–T3, gỡ gallery ở cả 11 chương) | ✅ xong 2026-11-30 (duyệt qua PR #40, merge rebase `073df4e`; bỏ 343 `<details>` + 2.808 `(ảnh k/N)`, 771 ảnh của 5 chương gắn lại ngay sau bước, 1.404 figure không đổi số/thứ tự, cổng ảnh thêm 2 điều kiện, bảy cổng PASS, deploy HTTP 200) |
 | T6 | Tabantha & Sườn Hyrule (2/2): Cao Nguyên Thundra & Cầu Tabantha, Vực Sâu Lindor’s Brow, Sườn Hyrule & Biên Giới Tabantha | ✅ xong 2026-11-30 (duyệt qua PR #42, merge rebase `940697a`; **nhóm 3 đủ 6/6 chương**; 5 Đền Thờ Nhỏ, 5 hang, 6 Rễ Sáng, 38 hạt Korok, 53 rương, 373 ảnh / 17,4 MB, bảy cổng PASS, CI xanh, deploy HTTP 200 cho 3 trang + ảnh mẫu) |
 | T7 | Hebra (1/2): Làng Rito, Núi Hebra, Mỏ Hẻm Núi Corvash | ✅ xong 2026-12-01 (duyệt qua PR #44, merge rebase `c45cdea` → `2ae1cba`; **nhóm 4 Hebra có 3/6 chương (15–17)**; 9 Đền Thờ Nhỏ, 13 hang, 5 Rễ Sáng, 4 Ngọc Bubbul, 68 rương, 351 ảnh / 13,8 MB, bảy cổng PASS, CI xanh, deploy HTTP 200 cho 3 trang + ảnh mẫu) |
+| T8 | Hebra (2/2): Vực Sâu Đèo Rospro, Lãnh Nguyên Tabantha, Vực Sâu Rừng Đá Pikida | ✅ xong 2026-12-01 (duyệt qua PR #46, merge rebase `f2dcd54`; **nhóm 4 Hebra đủ 6/6 chương (15–20)**; 6 Đền Thờ Nhỏ, 4 hang, 33 hạt Korok, 63 rương, 257 ảnh / 12,5 MB, bảy cổng PASS, CI xanh, deploy HTTP 200 cho 3 trang + ảnh mẫu) |
 
-- Hub mới: `pages/progress-route.html` — đúng 4 khối, 12 nhóm vùng đúng thứ tự; nhóm 1 (Đảo Trời Lớn) có 1 chương, nhóm 2 (Cánh Đồng Hyrule & Lâu Đài Hyrule) **đủ 7 chương (2–8)** sau T4, nhóm 3 (Tabantha & Sườn Hyrule) **đủ 6 chương (9–14)** sau T6, nhóm 4 (Hebra) có **3 chương (15–17)** sau T7, 8 nhóm còn lại đang trống.
+- Hub mới: `pages/progress-route.html` — đúng 4 khối, 12 nhóm vùng đúng thứ tự; nhóm 1 (Đảo Trời Lớn) có 1 chương, nhóm 2 (Cánh Đồng Hyrule & Lâu Đài Hyrule) **đủ 7 chương (2–8)** sau T4, nhóm 3 (Tabantha & Sườn Hyrule) **đủ 6 chương (9–14)** sau T6, nhóm 4 (Hebra) **đủ 6 chương (15–20)** sau T8, 8 nhóm còn lại đang trống.
 - Trang chỉ mục sinh tự động: `pages/quests.html`, `pages/temples.html`.
 - Bài học từng vé (khuôn trang, bốn loại bẫy của nguồn, các bản vá cổng), việc đã làm ngoài nội dung
   vùng và nhật ký giai đoạn A–D đã tách sang **[docs/changelog-E.md](docs/changelog-E.md)** — mỗi vé đọc
@@ -34,7 +35,7 @@ Bộ 9 vùng fextralife bên dưới **vẫn là site đang chạy** cho tới v
   có `<h3>` bên trong các mục lớn (Tanagar) vẫn dùng **mục lục một cấp theo `<h2>`**, `<h3>` giữ đúng
   thứ tự trong bài và không cần `id` tay. Khối quảng bá của nguồn ("Track them") không phải mục —
   xem `IGNORED_SOURCE_HEADINGS` và `tool/README.md`.
-- Bộ ảnh hiện có: **17 chương, 2203 file, ~100,6 MB**.
+- Bộ ảnh hiện có: **20 chương, 2460 file, ~113 MB**.
 
 ## Mục tiêu tổng quát
 Website hướng dẫn chơi The Legend of Zelda: Tears of the Kingdom bằng tiếng Việt, đầy đủ theo
