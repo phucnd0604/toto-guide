@@ -1,0 +1,20 @@
+{
+  "title": "Làng Rito: Đền Thờ Nhỏ Gatakis, Hố Sụt và Quần Đảo Trời Hebra",
+  "desc": "Đi trọn Làng Rito: Đền Thờ Nhỏ Gatakis và Ijo-o, Hố Sụt Làng Rito cùng Mỏ Hebra Bỏ Hoang, hai Quần Đảo Trời Hebra, 9 Hạt Korok và 14 rương.",
+  "region": "Hebra",
+  "order": 15,
+  "source": "https://zeldacentral.com/games/tears-of-the-kingdom/walkthrough/rito-village/",
+  "meta": {
+    "quests": [
+      "Regional Phenomena",
+      "Tulin of Rito Village",
+      "Genli's Home Cooking",
+      "Molli the Fletcher's Quest",
+      "The Blocked Cave"
+    ],
+    "shrines": 2,
+    "caves": 0,
+    "koroks": 9,
+    "chests": 14
+  }
+}
